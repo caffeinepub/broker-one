@@ -1,0 +1,162 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Satoshi";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark navy base */
+    --background: 0.13 0.018 255;
+    --foreground: 0.96 0.008 240;
+
+    --card: 0.16 0.022 255;
+    --card-foreground: 0.96 0.008 240;
+
+    --popover: 0.16 0.022 255;
+    --popover-foreground: 0.96 0.008 240;
+
+    /* Electric cyan primary */
+    --primary: 0.75 0.17 198;
+    --primary-foreground: 0.1 0.018 255;
+
+    --secondary: 0.2 0.025 255;
+    --secondary-foreground: 0.88 0.01 240;
+
+    --muted: 0.2 0.022 255;
+    --muted-foreground: 0.58 0.03 240;
+
+    --accent: 0.75 0.17 198;
+    --accent-foreground: 0.1 0.018 255;
+
+    --destructive: 0.57 0.22 27;
+    --destructive-foreground: 0.98 0.002 0;
+
+    --border: 0.24 0.025 255;
+    --input: 0.24 0.025 255;
+    --ring: 0.75 0.17 198;
+
+    --radius: 0.5rem;
+
+    --chart-1: 0.75 0.17 198;
+    --chart-2: 0.65 0.15 160;
+    --chart-3: 0.72 0.18 290;
+    --chart-4: 0.78 0.14 80;
+    --chart-5: 0.62 0.2 20;
+
+    --sidebar: 0.11 0.018 255;
+    --sidebar-foreground: 0.88 0.01 240;
+    --sidebar-primary: 0.75 0.17 198;
+    --sidebar-primary-foreground: 0.1 0.018 255;
+    --sidebar-accent: 0.18 0.022 255;
+    --sidebar-accent-foreground: 0.88 0.01 240;
+    --sidebar-border: 0.22 0.025 255;
+    --sidebar-ring: 0.75 0.17 198;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Satoshi", "General Sans", system-ui, sans-serif;
+    font-feature-settings: "ss01", "ss02";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .hero-gradient {
+    background: radial-gradient(
+        ellipse 80% 60% at 50% -10%,
+        oklch(0.75 0.17 198 / 0.15) 0%,
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 50% 40% at 80% 50%,
+        oklch(0.65 0.15 230 / 0.08) 0%,
+        transparent 60%
+      ), oklch(0.13 0.018 255);
+  }
+
+  .grid-pattern {
+    background-image: linear-gradient(
+        oklch(0.75 0.17 198 / 0.04) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, oklch(0.75 0.17 198 / 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .cta-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.1 0.025 255) 0%,
+      oklch(0.14 0.03 240) 50%,
+      oklch(0.1 0.02 260) 100%
+    );
+  }
+
+  .card-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-shine::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      oklch(0.75 0.17 198 / 0.06) 0%,
+      transparent 50%
+    );
+    pointer-events: none;
+  }
+
+  .step-connector {
+    background: linear-gradient(
+      90deg,
+      oklch(0.75 0.17 198 / 0.6),
+      oklch(0.75 0.17 198 / 0.2)
+    );
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.96 0.008 240) 0%,
+      oklch(0.75 0.17 198) 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .accent-text {
+    color: oklch(0.75 0.17 198);
+  }
+}
